@@ -1,0 +1,9 @@
+requests
+schedule
+pygame
+python-vlc
+ffmpeg-python
+pydub
+pyserial
+gTTS
+googletrans

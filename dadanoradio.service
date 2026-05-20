@@ -1,0 +1,28 @@
+[Unit]
+Description=DadaNoRadio Device Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=admin
+WorkingDirectory=/home/admin/device
+ExecStart=/home/admin/device/venv/bin/python /home/admin/device/main.py --play
+Restart=always
+RestartSec=60
+StandardOutput=journal
+StandardError=journal
+
+# Ensure systemd stops the whole control group and gives the service a chance
+# to shutdown gracefully. ExecStop sends SIGTERM to the main PID as a polite
+# request; systemd will escalate to SIGKILL if the process doesn't exit.
+ExecStop=/bin/kill -s TERM $MAINPID
+KillMode=control-group
+KillSignal=TERM
+TimeoutStopSec=20
+
+# Environment variables (if needed)
+Environment="PYTHONUNBUFFERED=1"
+
+[Install]
+WantedBy=multi-user.target

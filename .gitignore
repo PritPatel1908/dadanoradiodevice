@@ -1,0 +1,9 @@
+venv
+__pycache__/
+*.pyc
+media/ads
+media/songs
+media/announcements
+device.db
+device_backup.db
+device_config.json
